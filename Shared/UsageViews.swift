@@ -80,13 +80,13 @@ struct UsageCardView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Refresh")
-                    Link(destination: URL(string: "com.grokapp://settings")!) {
+                    Link(destination: URL(string: "com.grokapp://usage")!) {
                         Image(systemName: "gearshape")
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(UsageTheme.secondaryText(scheme))
                             .frame(width: 24, height: 24)
                     }
-                    .accessibilityLabel("Settings")
+                    .accessibilityLabel("Usage")
                 }
                 Text(UsageFormat.weekdayResetLabel(snapshot.resetsAt))
                     .font(.system(size: 10, weight: .medium))
