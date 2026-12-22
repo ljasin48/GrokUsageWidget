@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 struct UsageCardView: View {
@@ -64,12 +65,27 @@ struct UsageCardView: View {
 
     private var widgetBody: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(weeklyLimitTitle)
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(UsageTheme.secondaryText(scheme))
-                    .lineLimit(1)
-                Spacer(minLength: 8)
+            VStack(alignment: .leading, spacing: 1) {
+                HStack(alignment: .center, spacing: 8) {
+                    Text(weeklyLimitTitle)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(UsageTheme.secondaryText(scheme))
+                        .lineLimit(1)
+                    Spacer(minLength: 8)
+                    Button(intent: RefreshUsageIntent()) {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(UsageTheme.secondaryText(scheme))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Refresh")
+                    Link(destination: URL(string: "com.grokapp://settings")!) {
+                        Image(systemName: "gearshape")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(UsageTheme.secondaryText(scheme))
+                    }
+                    .accessibilityLabel("Settings")
+                }
                 Text(UsageFormat.weekdayResetLabel(snapshot.resetsAt))
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(UsageTheme.secondaryText(scheme))
