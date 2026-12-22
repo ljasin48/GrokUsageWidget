@@ -36,7 +36,7 @@ struct UsageCardView: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("\(UsageFormat.wholePercent(snapshot.usedPercent))%")
                     .font(.system(size: 40, weight: .bold))
-                    .foregroundStyle(UsageTheme.primaryText(scheme))
+                    .foregroundStyle(UsageTheme.totalUsageColor(snapshot.usedPercent))
                 Text("used")
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(UsageTheme.secondaryText(scheme))
@@ -91,7 +91,7 @@ struct UsageCardView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text("\(UsageFormat.wholePercent(snapshot.usedPercent))%")
                         .font(.system(size: 28, weight: .bold))
-                        .foregroundStyle(UsageTheme.primaryText(scheme))
+                        .foregroundStyle(UsageTheme.totalUsageColor(snapshot.usedPercent))
                     Text("used")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(UsageTheme.secondaryText(scheme))

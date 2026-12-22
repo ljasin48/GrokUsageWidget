@@ -2,12 +2,21 @@ import SwiftUI
 
 enum UsageTheme {
     static let blue = Color(red: 0.04, green: 0.42, blue: 1.0)
+    static let usageGreen = Color(red: 0.20, green: 0.72, blue: 0.38)
+    static let usageYellow = Color(red: 0.95, green: 0.75, blue: 0.16)
+    static let usageRed = Color(red: 0.90, green: 0.24, blue: 0.28)
     static let segments: [Color] = [
-        Color(red: 0.20, green: 0.72, blue: 0.38),
-        Color(red: 0.04, green: 0.42, blue: 1.0),
+        usageGreen,
+        blue,
         Color(red: 0.62, green: 0.32, blue: 0.86),
-        Color(red: 0.90, green: 0.24, blue: 0.28)
+        usageRed
     ]
+
+    static func totalUsageColor(_ percent: Double) -> Color {
+        if percent < 50 { return usageGreen }
+        if percent < 80 { return usageYellow }
+        return usageRed
+    }
 
     static func segmentColor(at index: Int) -> Color {
         segments[index % segments.count]
