@@ -78,11 +78,17 @@ struct ContentView: View {
             }
             .background(scheme == .dark ? Color.black : Color(red: 0.95, green: 0.95, blue: 0.97))
             .navigationTitle("Usage")
+            .refreshable {
+                await model.refresh()
+            }
             .task { await model.refresh() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     Task { await model.refresh() }
                 }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UsageBackgroundRefresh.didRefresh)) { _ in
+                model.reloadFromStore()
             }
         }
     }

@@ -31,6 +31,14 @@ final class UsageAppModel: ObservableObject {
         }
     }
 
+    func reloadFromStore() {
+        if KeychainStore.isSignedIn {
+            snapshot = UsageStore.load() ?? snapshot
+        } else {
+            snapshot = SampleUsage.snapshot()
+        }
+    }
+
     func startSignIn() async {
         errorMessage = nil
         isSigningIn = true
