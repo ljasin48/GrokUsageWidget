@@ -1,5 +1,18 @@
 import BackgroundTasks
 import SwiftUI
+import UIKit
+
+enum GrokAppLink {
+    static let usage = URL(string: "com.grokapp://usage")!
+
+    static func handle(_ url: URL) {
+        guard url.scheme == "grokusage", url.host == "grok-usage" else { return }
+        // Widget taps launch this app first. Open Grok after the scene is active.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            UIApplication.shared.open(usage)
+        }
+    }
+}
 
 enum UsageBackgroundRefresh {
     static let identifier = "com.ljasin.GrokUsage.refresh"
@@ -32,6 +45,9 @@ struct GrokUsageApp: App {
                 .environmentObject(model)
                 .onAppear {
                     UsageBackgroundRefresh.schedule()
+                }
+                .onOpenURL { url in
+                    GrokAppLink.handle(url)
                 }
         }
         .backgroundTask(.appRefresh(UsageBackgroundRefresh.identifier)) {

@@ -80,11 +80,12 @@ struct UsageCardView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Refresh")
-                    Link(destination: URL(string: "com.grokapp://usage")!) {
+                    Link(destination: URL(string: "grokusage://grok-usage")!) {
                         Image(systemName: "gearshape")
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(UsageTheme.secondaryText(scheme))
                             .frame(width: 24, height: 24)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel("Usage")
                 }
