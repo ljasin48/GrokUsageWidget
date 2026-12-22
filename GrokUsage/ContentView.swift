@@ -56,23 +56,15 @@ struct ContentView: View {
                             .foregroundStyle(.red)
                     }
 
-                    HStack {
-                        Button("Refresh") {
-                            Task { await model.refresh() }
-                        }
-                        .disabled(model.isRefreshing)
-                        Spacer()
-                        if model.isSignedIn {
+                    if model.isSignedIn {
+                        HStack {
+                            Spacer()
                             Button("Sign Out", role: .destructive) {
                                 model.signOut()
                             }
                         }
+                        .font(.system(size: 16, weight: .semibold))
                     }
-                    .font(.system(size: 16, weight: .semibold))
-
-                    Text("Add the medium Grok Usage widget from the Home Screen. It shows the same weekly percentage, segmented bar, product split, and reset time as Settings → Usage.")
-                        .font(.system(size: 13))
-                        .foregroundStyle(UsageTheme.secondaryText(scheme))
                 }
                 .padding(20)
             }

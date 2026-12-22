@@ -7,7 +7,6 @@ final class UsageAppModel: ObservableObject {
     @Published var snapshot: UsageSnapshot
     @Published var login: DeviceLogin?
     @Published var isSigningIn = false
-    @Published var isRefreshing = false
     @Published var errorMessage: String?
 
     private var pollTask: Task<Void, Never>?
@@ -23,8 +22,6 @@ final class UsageAppModel: ObservableObject {
     var isSignedIn: Bool { KeychainStore.isSignedIn }
 
     func refresh() async {
-        isRefreshing = true
-        defer { isRefreshing = false }
         snapshot = await UsageRefresh.refresh()
         if snapshot.isSignedIn, snapshot.statusMessage == nil {
             errorMessage = nil
