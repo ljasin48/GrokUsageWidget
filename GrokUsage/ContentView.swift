@@ -99,7 +99,7 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
             HStack {
                 Button("Open sign-in") {
-                    UIApplication.shared.open(login.verificationURL)
+                    Task { await UIApplication.shared.open(login.verificationURL) }
                 }
                 Button("Copy code") {
                     UIPasteboard.general.string = login.userCode

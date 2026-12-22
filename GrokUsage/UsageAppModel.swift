@@ -37,7 +37,7 @@ final class UsageAppModel: ObservableObject {
         do {
             let started = try await XAIAuth.startDeviceLogin()
             login = started
-            UIApplication.shared.open(started.verificationURL)
+            await UIApplication.shared.open(started.verificationURL)
             pollTask?.cancel()
             pollTask = Task { [weak self] in
                 await self?.finishSignIn(started)
