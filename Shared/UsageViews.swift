@@ -64,7 +64,7 @@ struct UsageCardView: View {
     }
 
     private var widgetBody: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(alignment: .center, spacing: 8) {
                     Text(weeklyLimitTitle)
@@ -74,15 +74,17 @@ struct UsageCardView: View {
                     Spacer(minLength: 8)
                     Button(intent: RefreshUsageIntent()) {
                         Image(systemName: "arrow.clockwise")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(UsageTheme.secondaryText(scheme))
+                            .frame(width: 24, height: 24)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Refresh")
                     Link(destination: URL(string: "com.grokapp://settings")!) {
                         Image(systemName: "gearshape")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(UsageTheme.secondaryText(scheme))
+                            .frame(width: 24, height: 24)
                     }
                     .accessibilityLabel("Settings")
                 }
