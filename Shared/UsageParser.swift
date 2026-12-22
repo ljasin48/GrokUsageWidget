@@ -16,6 +16,9 @@ enum UsageParser {
         let resetsAt = parseDate(period?["end"]) ?? parseDate(config["billingPeriodEnd"])
         let plan = string(object["subscriptionTier"]) ?? string(config["subscriptionTier"])
         let prepaid = cents(config["prepaidBalance"])
+        let additional = config["additionalUsageLimit"] as? [String: Any]
+        let onDemandUsed = optionalCents(additional?["spent"]) ?? optionalCents(config["onDemandUsed"])
+        let onDemandCap = optionalCents(additional?["limit"]) ?? optionalCents(config["onDemandCap"])
 
         return UsageSnapshot(
             usedPercent: used,
@@ -23,6 +26,8 @@ enum UsageParser {
             resetsAt: resetsAt,
             planName: plan,
             prepaidCents: prepaid,
+            onDemandUsedCents: onDemandUsed,
+            onDemandCapCents: onDemandCap,
             fetchedAt: fetchedAt,
             isSample: false,
             isSignedIn: true,
@@ -105,10 +110,16 @@ enum UsageParser {
     }
 
     private static func cents(_ raw: Any?) -> Int {
+        optionalCents(raw) ?? 0
+    }
+
+    private static func optionalCents(_ raw: Any?) -> Int? {
+        guard let raw else { return nil }
         if let object = raw as? [String: Any] {
-            return int(object["val"]) ?? 0
+            if object.isEmpty { return 0 }
+            return int(object["val"])
         }
-        return int(raw) ?? 0
+        return int(raw)
     }
 
     private static func parseDate(_ raw: Any?) -> Date? {

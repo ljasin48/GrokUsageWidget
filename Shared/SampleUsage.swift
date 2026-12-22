@@ -13,8 +13,10 @@ enum SampleUsage {
                 ProductUsage(key: "chat", name: "Chat", percent: 2)
             ],
             resetsAt: reset,
-            planName: "SuperGrok",
+            planName: "Premium",
             prepaidCents: 800,
+            onDemandUsedCents: 4,
+            onDemandCapCents: 100,
             fetchedAt: now,
             isSample: true,
             isSignedIn: false,

@@ -13,6 +13,8 @@ struct UsageSnapshot: Codable, Hashable {
     var resetsAt: Date?
     var planName: String?
     var prepaidCents: Int
+    var onDemandUsedCents: Int? = nil
+    var onDemandCapCents: Int? = nil
     var fetchedAt: Date
     var isSample: Bool
     var isSignedIn: Bool
@@ -36,6 +38,8 @@ struct UsageSnapshot: Codable, Hashable {
         resetsAt: nil,
         planName: nil,
         prepaidCents: 0,
+        onDemandUsedCents: nil,
+        onDemandCapCents: nil,
         fetchedAt: .distantPast,
         isSample: false,
         isSignedIn: false,
@@ -69,5 +73,28 @@ enum UsageFormat {
     static func dollars(cents: Int) -> String {
         let value = Double(cents) / 100
         return value.formatted(.currency(code: "USD"))
+    }
+
+    static func displayPlanName(_ raw: String?) -> String {
+        let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let key = trimmed
+            .lowercased()
+            .replacingOccurrences(of: "_", with: "")
+            .replacingOccurrences(of: "-", with: "")
+            .replacingOccurrences(of: " ", with: "")
+        switch key {
+        case "", "grokpro", "premium", "xpremium", "xbasic":
+            return "Premium"
+        case "xpremiumplus":
+            return "Premium+"
+        case "supergrok", "supergrokpro":
+            return "SuperGrok"
+        case "supergrokheavy":
+            return "SuperGrok Heavy"
+        case "supergroklite":
+            return "SuperGrok Lite"
+        default:
+            return trimmed
+        }
     }
 }

@@ -117,8 +117,7 @@ struct UsageCardView: View {
     }
 
     private var weeklyLimitTitle: String {
-        let plan = snapshot.planName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return "Weekly Limit: \(plan.isEmpty ? "SuperGrok" : plan)"
+        return "Weekly Limit: \(UsageFormat.displayPlanName(snapshot.planName))"
     }
 
     private var visibleProducts: [ProductUsage] {

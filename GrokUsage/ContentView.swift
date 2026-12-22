@@ -25,14 +25,8 @@ struct ContentView: View {
                         .font(.system(size: 13))
                         .foregroundStyle(UsageTheme.secondaryText(scheme))
 
-                    if model.snapshot.prepaidCents > 0 {
-                        HStack {
-                            Text("Extra Usage Credits")
-                                .font(.system(size: 16, weight: .semibold))
-                            Spacer()
-                            Text(UsageFormat.dollars(cents: model.snapshot.prepaidCents))
-                                .font(.system(size: 16, weight: .semibold))
-                        }
+                    if model.snapshot.isSignedIn || model.snapshot.isSample {
+                        extraCreditsCard
                     }
 
                     if let login = model.login {
@@ -83,6 +77,38 @@ struct ContentView: View {
                 model.reloadFromStore()
             }
         }
+    }
+
+    private var extraCreditsCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Extra Usage Credits")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(UsageTheme.primaryText(scheme))
+            HStack {
+                Text("Balance")
+                    .font(.system(size: 16, weight: .semibold))
+                Spacer()
+                Text(UsageFormat.dollars(cents: model.snapshot.prepaidCents))
+                    .font(.system(size: 16, weight: .semibold))
+            }
+            if let cap = model.snapshot.onDemandCapCents, cap > 0 {
+                Divider()
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Monthly Spend Limit")
+                        .font(.system(size: 16, weight: .semibold))
+                    Text("\(UsageFormat.dollars(cents: model.snapshot.onDemandUsedCents ?? 0)) of \(UsageFormat.dollars(cents: cap)) monthly limit")
+                        .font(.system(size: 13))
+                        .foregroundStyle(UsageTheme.secondaryText(scheme))
+                }
+            }
+            Text("Used once you hit your weekly included limit.")
+                .font(.system(size: 13))
+                .foregroundStyle(UsageTheme.secondaryText(scheme))
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(UsageTheme.background(scheme))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func signInCard(_ login: DeviceLogin) -> some View {

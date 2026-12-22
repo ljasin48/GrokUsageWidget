@@ -28,6 +28,7 @@ enum UsageClientError: LocalizedError {
 
 enum UsageClient {
     static let billingURL = URL(string: "https://cli-chat-proxy.grok.com/v1/billing?format=credits")!
+    static let userURL = URL(string: "https://cli-chat-proxy.grok.com/v1/user?include=subscription")!
     static let stableVersionURL = URL(string: "https://x.ai/cli/stable")!
     static let fallbackClientVersion = "1.0.116"
 
@@ -54,7 +55,32 @@ enum UsageClient {
         guard (200..<300).contains(status) else {
             throw UsageClientError.http(status, serverMessage(data))
         }
-        return try UsageParser.snapshot(from: data)
+        var snapshot = try UsageParser.snapshot(from: data)
+        if let plan = await fetchPlanName(tokens: tokens, version: version) {
+            snapshot.planName = plan
+        }
+        return snapshot
+    }
+
+    private static func fetchPlanName(tokens: AuthTokens, version: String) async -> String? {
+        var request = URLRequest(url: userURL)
+        request.timeoutInterval = 12
+        request.setValue("Bearer \(tokens.accessToken)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("xai-grok-cli", forHTTPHeaderField: "X-XAI-Token-Auth")
+        request.setValue(version, forHTTPHeaderField: "x-grok-client-version")
+        request.setValue("headless", forHTTPHeaderField: "x-grok-client-mode")
+        if let userID = tokens.userID, !userID.isEmpty {
+            request.setValue(userID, forHTTPHeaderField: "x-userid")
+        }
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              let status = (response as? HTTPURLResponse)?.statusCode,
+              (200..<300).contains(status),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let raw = object["subscriptionTier"] as? String else {
+            return nil
+        }
+        return UsageFormat.displayPlanName(raw)
     }
 
     static func freshTokens() async throws -> AuthTokens {
@@ -115,6 +141,8 @@ enum UsageRefresh {
                 resetsAt: nil,
                 planName: nil,
                 prepaidCents: 0,
+                onDemandUsedCents: nil,
+                onDemandCapCents: nil,
                 fetchedAt: Date(),
                 isSample: false,
                 isSignedIn: true,
