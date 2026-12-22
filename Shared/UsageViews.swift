@@ -6,14 +6,22 @@ struct UsageCardView: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: compact ? 4 : 12) {
+        if compact {
+            widgetBody
+        } else {
+            appBody
+        }
+    }
+
+    private var appBody: some View {
+        VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: compact ? 1 : 2) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(weeklyLimitTitle)
-                        .font(.system(size: compact ? 12 : 15, weight: .semibold))
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(UsageTheme.secondaryText(scheme))
                     Text(UsageFormat.shortResetLabel(snapshot.resetsAt))
-                        .font(.system(size: compact ? 10 : 12, weight: .medium))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(UsageTheme.secondaryText(scheme))
                         .lineLimit(1)
                 }
@@ -27,22 +35,20 @@ struct UsageCardView: View {
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("\(UsageFormat.wholePercent(snapshot.usedPercent))%")
-                    .font(.system(size: compact ? 28 : 40, weight: .bold))
+                    .font(.system(size: 40, weight: .bold))
                     .foregroundStyle(UsageTheme.primaryText(scheme))
                 Text("used")
-                    .font(.system(size: compact ? 16 : 22, weight: .semibold))
+                    .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(UsageTheme.secondaryText(scheme))
                 Spacer(minLength: 6)
             }
 
-            SegmentedUsageBar(snapshot: snapshot, height: compact ? 12 : 16)
+            SegmentedUsageBar(snapshot: snapshot, height: 16)
 
             if snapshot.products.isEmpty {
                 Text(snapshot.statusMessage ?? "No product breakdown yet.")
-                    .font(.system(size: compact ? 11 : 13))
+                    .font(.system(size: 13))
                     .foregroundStyle(UsageTheme.secondaryText(scheme))
-            } else if compact {
-                productGrid
             } else {
                 productList
             }
@@ -56,6 +62,44 @@ struct UsageCardView: View {
         }
     }
 
+    private var widgetBody: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(weeklyLimitTitle)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(UsageTheme.secondaryText(scheme))
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                Text(UsageFormat.weekdayResetLabel(snapshot.resetsAt))
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(UsageTheme.secondaryText(scheme))
+                    .lineLimit(1)
+            }
+
+            SegmentedUsageBar(snapshot: snapshot, height: 12)
+
+            HStack(alignment: .center, spacing: 10) {
+                if snapshot.products.isEmpty {
+                    Text(snapshot.statusMessage ?? "No product breakdown yet.")
+                        .font(.system(size: 11))
+                        .foregroundStyle(UsageTheme.secondaryText(scheme))
+                    Spacer(minLength: 8)
+                } else {
+                    widgetProductList
+                    Spacer(minLength: 8)
+                }
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text("\(UsageFormat.wholePercent(snapshot.usedPercent))%")
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundStyle(UsageTheme.primaryText(scheme))
+                    Text("used")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(UsageTheme.secondaryText(scheme))
+                }
+            }
+        }
+    }
+
     private var weeklyLimitTitle: String {
         let plan = snapshot.planName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return "Weekly Limit: \(plan.isEmpty ? "SuperGrok" : plan)"
@@ -65,20 +109,22 @@ struct UsageCardView: View {
         compact ? Array(snapshot.productsByUsage.prefix(4)) : snapshot.productsByUsage
     }
 
-    private var productGrid: some View {
-        let rows = stride(from: 0, to: visibleProducts.count, by: 2).map { start in
-            Array(visibleProducts[start..<min(start + 2, visibleProducts.count)])
-        }
-        return VStack(alignment: .leading, spacing: 4) {
-            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                HStack(spacing: 10) {
-                    productChip(row[0])
-                    if row.count > 1 {
-                        productChip(row[1])
-                    } else {
-                        Color.clear
-                            .frame(maxWidth: .infinity)
-                    }
+    private var widgetProductList: some View {
+        Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 3) {
+            ForEach(visibleProducts) { product in
+                let index = snapshot.productsByUsage.firstIndex(of: product) ?? 0
+                GridRow {
+                    Circle()
+                        .fill(UsageTheme.segmentColor(at: index))
+                        .frame(width: 7, height: 7)
+                    Text(product.name)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(UsageTheme.primaryText(scheme))
+                        .lineLimit(1)
+                    Text("\(UsageFormat.wholePercent(product.percent))%")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(UsageTheme.secondaryText(scheme))
+                        .gridColumnAlignment(.trailing)
                 }
             }
         }
@@ -105,24 +151,6 @@ struct UsageCardView: View {
                 }
             }
         }
-    }
-
-    private func productChip(_ product: ProductUsage) -> some View {
-        let index = snapshot.productsByUsage.firstIndex(of: product) ?? 0
-        return HStack(spacing: 6) {
-            Circle()
-                .fill(UsageTheme.segmentColor(at: index))
-                .frame(width: 7, height: 7)
-            Text(product.name)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(UsageTheme.primaryText(scheme))
-                .lineLimit(1)
-            Spacer(minLength: 2)
-            Text("\(UsageFormat.wholePercent(product.percent))%")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(UsageTheme.secondaryText(scheme))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

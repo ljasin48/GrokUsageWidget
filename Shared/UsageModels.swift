@@ -57,6 +57,15 @@ enum UsageFormat {
         return "Resets \(formatter.string(from: date))"
     }
 
+    static func weekdayResetLabel(_ date: Date?, now: Date = Date()) -> String {
+        guard let date else { return "Reset unavailable" }
+        if date <= now { return "Resetting now" }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "EEEE 'at' h:mm a"
+        return "Resets \(formatter.string(from: date))"
+    }
+
     static func dollars(cents: Int) -> String {
         let value = Double(cents) / 100
         return value.formatted(.currency(code: "USD"))
