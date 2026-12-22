@@ -1,0 +1,495 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 /* GrokUsageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* GrokUsageApp.swift */; };
+		B10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* ContentView.swift */; };
+		B10000000000000000000003 /* UsageAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* UsageAppModel.swift */; };
+		B10000000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* Assets.xcassets */; };
+		B10000000000000000000005 /* UsageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* UsageModels.swift */; };
+		B10000000000000000000006 /* SampleUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* SampleUsage.swift */; };
+		B10000000000000000000007 /* UsageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000007 /* UsageParser.swift */; };
+		B10000000000000000000008 /* UsageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000008 /* UsageStore.swift */; };
+		B10000000000000000000009 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000009 /* KeychainStore.swift */; };
+		B1000000000000000000000A /* UsageClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* UsageClient.swift */; };
+		B1000000000000000000000B /* XAIAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000B /* XAIAuth.swift */; };
+		B1000000000000000000000C /* UsageTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000C /* UsageTheme.swift */; };
+		B1000000000000000000000D /* UsageViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000D /* UsageViews.swift */; };
+		B1000000000000000000000E /* RefreshUsageIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000E /* RefreshUsageIntent.swift */; };
+		B1000000000000000000000F /* GrokUsageWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B20000000000000000000010 /* GrokUsageWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B10000000000000000000011 /* GrokUsageWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000011 /* GrokUsageWidgetBundle.swift */; };
+		B10000000000000000000012 /* UsageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* UsageModels.swift */; };
+		B10000000000000000000013 /* SampleUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* SampleUsage.swift */; };
+		B10000000000000000000014 /* UsageParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000007 /* UsageParser.swift */; };
+		B10000000000000000000015 /* UsageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000008 /* UsageStore.swift */; };
+		B10000000000000000000016 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000009 /* KeychainStore.swift */; };
+		B10000000000000000000017 /* UsageClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* UsageClient.swift */; };
+		B10000000000000000000018 /* XAIAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000B /* XAIAuth.swift */; };
+		B10000000000000000000019 /* UsageTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000C /* UsageTheme.swift */; };
+		B1000000000000000000001A /* UsageViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000D /* UsageViews.swift */; };
+		B1000000000000000000001B /* RefreshUsageIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000E /* RefreshUsageIntent.swift */; };
+		B1000000000000000000001C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B20000000000000000000014 /* WidgetKit.framework */; };
+		B1000000000000000000001D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B20000000000000000000015 /* SwiftUI.framework */; };
+		B1000000000000000000001E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B20000000000000000000014 /* WidgetKit.framework */; };
+		B1000000000000000000001F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B20000000000000000000015 /* SwiftUI.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B30000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B40000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B50000000000000000000002;
+			remoteInfo = GrokUsageWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B60000000000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B1000000000000000000000F /* GrokUsageWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B20000000000000000000001 /* GrokUsageApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokUsageApp.swift; sourceTree = "<group>"; };
+		B20000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B20000000000000000000003 /* UsageAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageAppModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B20000000000000000000005 /* UsageModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageModels.swift; sourceTree = "<group>"; };
+		B20000000000000000000006 /* SampleUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleUsage.swift; sourceTree = "<group>"; };
+		B20000000000000000000007 /* UsageParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageParser.swift; sourceTree = "<group>"; };
+		B20000000000000000000008 /* UsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStore.swift; sourceTree = "<group>"; };
+		B20000000000000000000009 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		B2000000000000000000000A /* UsageClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageClient.swift; sourceTree = "<group>"; };
+		B2000000000000000000000B /* XAIAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XAIAuth.swift; sourceTree = "<group>"; };
+		B2000000000000000000000C /* UsageTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageTheme.swift; sourceTree = "<group>"; };
+		B2000000000000000000000D /* UsageViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageViews.swift; sourceTree = "<group>"; };
+		B2000000000000000000000E /* RefreshUsageIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshUsageIntent.swift; sourceTree = "<group>"; };
+		B2000000000000000000000F /* GrokUsage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrokUsage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000010 /* GrokUsageWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GrokUsageWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000011 /* GrokUsageWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrokUsageWidgetBundle.swift; sourceTree = "<group>"; };
+		B20000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B20000000000000000000013 /* GrokUsage.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GrokUsage.entitlements; sourceTree = "<group>"; };
+		B20000000000000000000016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B20000000000000000000017 /* GrokUsageWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GrokUsageWidget.entitlements; sourceTree = "<group>"; };
+		B20000000000000000000014 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		B20000000000000000000015 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B70000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000000000000000000001C /* WidgetKit.framework in Frameworks */,
+				B1000000000000000000001D /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B70000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000000000000000000001E /* WidgetKit.framework in Frameworks */,
+				B1000000000000000000001F /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B80000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				B80000000000000000000002 /* GrokUsage */,
+				B80000000000000000000003 /* GrokUsageWidget */,
+				B80000000000000000000004 /* Shared */,
+				B80000000000000000000005 /* Frameworks */,
+				B80000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B80000000000000000000002 /* GrokUsage */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000001 /* GrokUsageApp.swift */,
+				B20000000000000000000002 /* ContentView.swift */,
+				B20000000000000000000003 /* UsageAppModel.swift */,
+				B20000000000000000000004 /* Assets.xcassets */,
+				B20000000000000000000012 /* Info.plist */,
+				B20000000000000000000013 /* GrokUsage.entitlements */,
+			);
+			path = GrokUsage;
+			sourceTree = "<group>";
+		};
+		B80000000000000000000003 /* GrokUsageWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000011 /* GrokUsageWidgetBundle.swift */,
+				B20000000000000000000016 /* Info.plist */,
+				B20000000000000000000017 /* GrokUsageWidget.entitlements */,
+			);
+			path = GrokUsageWidget;
+			sourceTree = "<group>";
+		};
+		B80000000000000000000004 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000005 /* UsageModels.swift */,
+				B20000000000000000000006 /* SampleUsage.swift */,
+				B20000000000000000000007 /* UsageParser.swift */,
+				B20000000000000000000008 /* UsageStore.swift */,
+				B20000000000000000000009 /* KeychainStore.swift */,
+				B2000000000000000000000A /* UsageClient.swift */,
+				B2000000000000000000000B /* XAIAuth.swift */,
+				B2000000000000000000000C /* UsageTheme.swift */,
+				B2000000000000000000000D /* UsageViews.swift */,
+				B2000000000000000000000E /* RefreshUsageIntent.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B80000000000000000000005 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000014 /* WidgetKit.framework */,
+				B20000000000000000000015 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B80000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000000F /* GrokUsage.app */,
+				B20000000000000000000010 /* GrokUsageWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B50000000000000000000001 /* GrokUsage */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B90000000000000000000001 /* Build configuration list for PBXNativeTarget "GrokUsage" */;
+			buildPhases = (
+				B70000000000000000000011 /* Sources */,
+				B70000000000000000000001 /* Frameworks */,
+				B70000000000000000000021 /* Resources */,
+				B60000000000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BA0000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = GrokUsage;
+			productName = GrokUsage;
+			productReference = B2000000000000000000000F /* GrokUsage.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B50000000000000000000002 /* GrokUsageWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B90000000000000000000002 /* Build configuration list for PBXNativeTarget "GrokUsageWidget" */;
+			buildPhases = (
+				B70000000000000000000012 /* Sources */,
+				B70000000000000000000002 /* Frameworks */,
+				B70000000000000000000022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GrokUsageWidget;
+			productName = GrokUsageWidget;
+			productReference = B20000000000000000000010 /* GrokUsageWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B40000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					B50000000000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					B50000000000000000000002 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = B90000000000000000000003 /* Build configuration list for PBXProject "GrokUsage" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B80000000000000000000001;
+			productRefGroup = B80000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B50000000000000000000001 /* GrokUsage */,
+				B50000000000000000000002 /* GrokUsageWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B70000000000000000000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000004 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B70000000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B70000000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* GrokUsageApp.swift in Sources */,
+				B10000000000000000000002 /* ContentView.swift in Sources */,
+				B10000000000000000000003 /* UsageAppModel.swift in Sources */,
+				B10000000000000000000005 /* UsageModels.swift in Sources */,
+				B10000000000000000000006 /* SampleUsage.swift in Sources */,
+				B10000000000000000000007 /* UsageParser.swift in Sources */,
+				B10000000000000000000008 /* UsageStore.swift in Sources */,
+				B10000000000000000000009 /* KeychainStore.swift in Sources */,
+				B1000000000000000000000A /* UsageClient.swift in Sources */,
+				B1000000000000000000000B /* XAIAuth.swift in Sources */,
+				B1000000000000000000000C /* UsageTheme.swift in Sources */,
+				B1000000000000000000000D /* UsageViews.swift in Sources */,
+				B1000000000000000000000E /* RefreshUsageIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B70000000000000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000011 /* GrokUsageWidgetBundle.swift in Sources */,
+				B10000000000000000000012 /* UsageModels.swift in Sources */,
+				B10000000000000000000013 /* SampleUsage.swift in Sources */,
+				B10000000000000000000014 /* UsageParser.swift in Sources */,
+				B10000000000000000000015 /* UsageStore.swift in Sources */,
+				B10000000000000000000016 /* KeychainStore.swift in Sources */,
+				B10000000000000000000017 /* UsageClient.swift in Sources */,
+				B10000000000000000000018 /* XAIAuth.swift in Sources */,
+				B10000000000000000000019 /* UsageTheme.swift in Sources */,
+				B1000000000000000000001A /* UsageViews.swift in Sources */,
+				B1000000000000000000001B /* RefreshUsageIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BA0000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B50000000000000000000002 /* GrokUsageWidget */;
+			targetProxy = B30000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BB0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BB0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BB0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GrokUsage/GrokUsage.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GrokUsage/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.GrokUsage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BB0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GrokUsage/GrokUsage.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GrokUsage/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.GrokUsage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BB0000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = GrokUsageWidget/GrokUsageWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GrokUsageWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.GrokUsage.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BB0000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = GrokUsageWidget/GrokUsageWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GrokUsageWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.GrokUsage.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B90000000000000000000001 /* Build configuration list for PBXNativeTarget "GrokUsage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB0000000000000000000003 /* Debug */,
+				BB0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B90000000000000000000002 /* Build configuration list for PBXNativeTarget "GrokUsageWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB0000000000000000000005 /* Debug */,
+				BB0000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B90000000000000000000003 /* Build configuration list for PBXProject "GrokUsage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB0000000000000000000001 /* Debug */,
+				BB0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B40000000000000000000001 /* Project object */;
+}
