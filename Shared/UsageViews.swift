@@ -72,10 +72,13 @@ struct UsageCardView: View {
         return VStack(alignment: .leading, spacing: 4) {
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                 HStack(spacing: 10) {
-                    ForEach(row) { product in
-                        productChip(product)
+                    productChip(row[0])
+                    if row.count > 1 {
+                        productChip(row[1])
+                    } else {
+                        Color.clear
+                            .frame(maxWidth: .infinity)
                     }
-                    if row.count == 1 { Spacer(minLength: 0) }
                 }
             }
         }
