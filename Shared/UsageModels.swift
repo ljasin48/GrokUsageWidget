@@ -22,6 +22,14 @@ struct UsageSnapshot: Codable, Hashable {
         products.first(where: { $0.key == "grok-bot" })?.percent
     }
 
+    /// Product slices ordered by weekly usage, largest first.
+    var productsByUsage: [ProductUsage] {
+        products.sorted { lhs, rhs in
+            if lhs.percent == rhs.percent { return lhs.name < rhs.name }
+            return lhs.percent > rhs.percent
+        }
+    }
+
     static let signedOut = UsageSnapshot(
         usedPercent: 0,
         products: [],
@@ -38,15 +46,6 @@ struct UsageSnapshot: Codable, Hashable {
 enum UsageFormat {
     static func wholePercent(_ value: Double) -> Int {
         Int(value.rounded())
-    }
-
-    static func resetLabel(_ date: Date?, now: Date = Date()) -> String {
-        guard let date else { return "Reset time unavailable" }
-        if date <= now { return "Resetting now" }
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "EEEE, MMMM d 'at' h:mm a"
-        return "Resets \(formatter.string(from: date))"
     }
 
     static func shortResetLabel(_ date: Date?, now: Date = Date()) -> String {

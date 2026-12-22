@@ -6,11 +6,17 @@ struct UsageCardView: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: compact ? 6 : 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Weekly SuperGrok Limit")
-                    .font(.system(size: compact ? 12 : 15, weight: .semibold))
-                    .foregroundStyle(UsageTheme.secondaryText(scheme))
+        VStack(alignment: .leading, spacing: compact ? 4 : 12) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: compact ? 1 : 2) {
+                    Text(weeklyLimitTitle)
+                        .font(.system(size: compact ? 12 : 15, weight: .semibold))
+                        .foregroundStyle(UsageTheme.secondaryText(scheme))
+                    Text(UsageFormat.shortResetLabel(snapshot.resetsAt))
+                        .font(.system(size: compact ? 10 : 12, weight: .medium))
+                        .foregroundStyle(UsageTheme.secondaryText(scheme))
+                        .lineLimit(1)
+                }
                 Spacer(minLength: 8)
                 if snapshot.isSample {
                     Text("Sample")
@@ -27,11 +33,6 @@ struct UsageCardView: View {
                     .font(.system(size: compact ? 16 : 22, weight: .semibold))
                     .foregroundStyle(UsageTheme.secondaryText(scheme))
                 Spacer(minLength: 6)
-                Text(compact ? UsageFormat.shortResetLabel(snapshot.resetsAt) : UsageFormat.resetLabel(snapshot.resetsAt))
-                    .font(.system(size: compact ? 11 : 13, weight: .medium))
-                    .foregroundStyle(UsageTheme.secondaryText(scheme))
-                    .multilineTextAlignment(.trailing)
-                    .lineLimit(2)
             }
 
             SegmentedUsageBar(snapshot: snapshot, height: compact ? 12 : 16)
@@ -55,8 +56,13 @@ struct UsageCardView: View {
         }
     }
 
+    private var weeklyLimitTitle: String {
+        let plan = snapshot.planName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return "Weekly Limit: \(plan.isEmpty ? "SuperGrok" : plan)"
+    }
+
     private var visibleProducts: [ProductUsage] {
-        compact ? Array(snapshot.products.prefix(4)) : snapshot.products
+        compact ? Array(snapshot.productsByUsage.prefix(4)) : snapshot.productsByUsage
     }
 
     private var productGrid: some View {
@@ -77,7 +83,7 @@ struct UsageCardView: View {
 
     private var productList: some View {
         VStack(spacing: 0) {
-            ForEach(Array(snapshot.products.enumerated()), id: \.element.id) { index, product in
+            ForEach(Array(snapshot.productsByUsage.enumerated()), id: \.element.id) { index, product in
                 HStack(spacing: 10) {
                     Circle()
                         .fill(UsageTheme.segmentColor(at: index))
@@ -91,7 +97,7 @@ struct UsageCardView: View {
                         .foregroundStyle(UsageTheme.primaryText(scheme))
                 }
                 .padding(.vertical, 10)
-                if index < snapshot.products.count - 1 {
+                if index < snapshot.productsByUsage.count - 1 {
                     Divider()
                 }
             }
@@ -99,7 +105,7 @@ struct UsageCardView: View {
     }
 
     private func productChip(_ product: ProductUsage) -> some View {
-        let index = snapshot.products.firstIndex(of: product) ?? 0
+        let index = snapshot.productsByUsage.firstIndex(of: product) ?? 0
         return HStack(spacing: 6) {
             Circle()
                 .fill(UsageTheme.segmentColor(at: index))
@@ -126,14 +132,15 @@ struct SegmentedUsageBar: View {
         GeometryReader { geo in
             let width = geo.size.width
             let used = min(max(snapshot.usedPercent, 0), 100)
-            let productTotal = snapshot.products.reduce(0) { $0 + $1.percent }
+            let products = snapshot.productsByUsage
+            let productTotal = products.reduce(0) { $0 + $1.percent }
             HStack(spacing: 0) {
                 if snapshot.products.isEmpty || productTotal <= 0 {
                     Rectangle()
                         .fill(UsageTheme.segmentColor(at: 0))
                         .frame(width: max(width * used / 100, used > 0 ? 4 : 0))
                 } else {
-                    ForEach(Array(snapshot.products.enumerated()), id: \.element.id) { index, product in
+                    ForEach(Array(products.enumerated()), id: \.element.id) { index, product in
                         // Each product percent is a share of the same weekly pool, so the
                         // segments together equal the used percentage. Square edges meet flush.
                         let fraction = min(max(product.percent, 0), 100) / 100

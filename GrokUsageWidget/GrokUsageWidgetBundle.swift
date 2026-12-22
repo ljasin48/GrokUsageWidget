@@ -18,6 +18,7 @@ struct GrokUsageMediumWidget: Widget {
                     UsageWidgetBackground()
                 }
         }
+        .contentMarginsDisabled()
         .configurationDisplayName("Grok Usage")
         .description("Weekly usage, product breakdown, and reset time, like the Grok app.")
         .supportedFamilies([.systemMedium])
@@ -58,7 +59,10 @@ struct UsageWidgetEntryView: View {
 
     var body: some View {
         UsageCardView(snapshot: entry.snapshot, compact: true)
-            .padding(.horizontal, 2)
+            .padding(.top, 8)
+            .padding(.horizontal, 14)
+            .padding(.bottom, 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .widgetURL(URL(string: "grokusage://usage"))
     }
 }

@@ -18,7 +18,7 @@ Until you sign in, the app and widget show labeled sample data.
 
 Sign-in uses xAI's device authorization page. The token stays in the Keychain and is shared with the widget. Usage is read from the same weekly credits figures the Grok CLI uses for `/usage`. That billing response is not a published docs.x.ai API, so the fields can change.
 
-The widget refreshes on its own when iOS allows, and the app refreshes when it opens or returns to the foreground.
+Pull down on the Usage screen to refresh. The app also refreshes when it opens or returns to the foreground, and it schedules a background refresh about once an hour when iOS allows. The widget refreshes on its own when iOS allows. Background App Refresh must be on for Grok Usage in Settings.
 
 ## Install on a device
 
