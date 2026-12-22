@@ -2,16 +2,15 @@ import SwiftUI
 
 enum UsageTheme {
     static let blue = Color(red: 0.04, green: 0.42, blue: 1.0)
-    static let blues: [Color] = [
+    static let segments: [Color] = [
+        Color(red: 0.20, green: 0.72, blue: 0.38),
         Color(red: 0.04, green: 0.42, blue: 1.0),
-        Color(red: 0.22, green: 0.55, blue: 1.0),
-        Color(red: 0.42, green: 0.66, blue: 1.0),
-        Color(red: 0.62, green: 0.78, blue: 1.0),
-        Color(red: 0.78, green: 0.88, blue: 1.0)
+        Color(red: 0.62, green: 0.32, blue: 0.86),
+        Color(red: 0.90, green: 0.24, blue: 0.28)
     ]
 
     static func segmentColor(at index: Int) -> Color {
-        blues[min(index, blues.count - 1)]
+        segments[index % segments.count]
     }
 
     static func background(_ scheme: ColorScheme) -> Color {

@@ -125,24 +125,21 @@ struct SegmentedUsageBar: View {
     var body: some View {
         GeometryReader { geo in
             let width = geo.size.width
-            let gap: CGFloat = snapshot.products.count > 1 ? 3 : 0
             let used = min(max(snapshot.usedPercent, 0), 100)
-            let gaps = gap * CGFloat(max(snapshot.products.count - 1, 0))
-            let usable = max(width - gaps, 0)
             let productTotal = snapshot.products.reduce(0) { $0 + $1.percent }
-            HStack(spacing: gap) {
+            HStack(spacing: 0) {
                 if snapshot.products.isEmpty || productTotal <= 0 {
-                    Capsule()
-                        .fill(UsageTheme.blue)
-                        .frame(width: max(usable * used / 100, used > 0 ? 4 : 0))
+                    Rectangle()
+                        .fill(UsageTheme.segmentColor(at: 0))
+                        .frame(width: max(width * used / 100, used > 0 ? 4 : 0))
                 } else {
                     ForEach(Array(snapshot.products.enumerated()), id: \.element.id) { index, product in
                         // Each product percent is a share of the same weekly pool, so the
-                        // segments together equal the used percentage.
+                        // segments together equal the used percentage. Square edges meet flush.
                         let fraction = min(max(product.percent, 0), 100) / 100
-                        RoundedRectangle(cornerRadius: height / 2, style: .continuous)
+                        Rectangle()
                             .fill(UsageTheme.segmentColor(at: index))
-                            .frame(width: max(usable * fraction, 4))
+                            .frame(width: max(width * fraction, 4))
                     }
                 }
                 Spacer(minLength: 0)
